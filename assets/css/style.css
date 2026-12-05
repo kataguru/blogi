@@ -141,6 +141,14 @@ h3 { font-size: 1.2rem; }
   border: 1px solid var(--line);
 }
 
+main img,
+article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
 .post-list {
   list-style: none;
   padding: 0;

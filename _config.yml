@@ -5,6 +5,7 @@ baseurl: "/blogi"
 lang: "fi"
 languages: [fi, en]
 timezone: "Europe/Helsinki"
+future: true
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
 

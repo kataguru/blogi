@@ -57,7 +57,7 @@ Prior to publication, the manuscript underwent a 21-point external AI red-team a
 
 1. **Failed preregistered `Σ₁₅` gate (`−0.16 pp`):** Full `256e NVFP4` (`v1.2-a050 + lm055`) scored `GPQA = 74.24% (+2.19 pp)`, `MATH-500 = 85.30% (+2.30 pp)`, `BFCL v4 = 82.25% (+0.89 pp)`, `OCRBench-1000 = 88.10%`, `IFEval = 82.81%`, and `Kotus-Unseen-200 = 68.5%`, yet composite `Σ₁₅ = 70.79%` missed the preregistered `70.95%` stock threshold by `−0.16 pp` (`MMLU-Pro = 80.75%`, `−1.10 pp`).
 2. **Inconclusive `LiveCodeBench v6` contrast:** In the sole damping-isolated coding comparison (`a050 + lm055` vs. undamped `a050`), damped scores were numerically lower (`32k`: `49.71%` vs. `55.43%`, paired 95% CI `[−1.3, +12.8]` pp, `p = 0.154`; `low8k`: `46.29%` vs. `50.29%`, `p = 0.136`), consistent with `13.7–22.9%` Blackwell `sm_120` run-to-run flip noise but leaving an open coding-regression question up to `~12 pp`—we do not claim equivalence or zero non-CJK harm.
-3. **Script & language trade-offs:** Japanese *kanji* share Unicode codepoints with `V_Han` and are also damped (Japanese generation is untested). In pruned `REAP-208/224` models, Chinese → European reading/translation stays intact while explicit Chinese writing is suppressed; the full `256e` releases retain both.
+3. **Script & language trade-offs (updated 2026-12-10 after independent [`langleak-bench`](https://doi.org/10.5281/zenodo.25027455) testing by `@Baguvics`):** Independent 15-language testing on `APEX-Medium` (`llama.cpp`, `enable_thinking=False`) verified **0/144 (0.00%) Han bleed across all 12 non-CJK languages** (`ar/de/el/es/fr/he/hi/hu/ko/ru/th/uk`) and cut overall foreign-word/character leaks from **66/144 → 17/144**, while catching an important scope boundary: `γ = 0.55` **breaks open-ended Chinese prose/translation, Japanese *kanji*, and Korean *hanja* writing across all builds** (including full `256e`; only isolated high-margin single-word lookups survive). CJK → non-CJK reading remains intact via untouched `embed_tokens`/PLE—treat all `No-CJK-Bleed` builds strictly as **non-CJK generation models**.
 4. **Hardware scope:** `REAP-208 16GB-IQ3_S`'s `14.21 / 15.19 GiB` VRAM footprint was measured on RTX 5090; direct testing on a dedicated 16 GB consumer card remains future work.
 
 ---
@@ -65,10 +65,13 @@ Prior to publication, the manuscript underwent a 21-point external AI red-team a
 ### Publication, Checkpoints & Cryptographic Provenance
 
 - **Zenodo Preprint & Full Reproduction Bundle (Concept DOI):** [DOI 10.5281/zenodo.25027679](https://doi.org/10.5281/zenodo.25027679) *(latest `v1.0.0`: [`10.5281/zenodo.25027680`](https://doi.org/10.5281/zenodo.25027680))*
+- **Independent External Verification (`@Baguvics`, `langleak-bench`):** [Leaderboard (`Fixes` tab)](https://baguvics.github.io/langleak-bench/) · [DOI 10.5281/zenodo.25027455](https://doi.org/10.5281/zenodo.25027455)
 - **DigiCert RFC 3161 Timestamps:** Preregistration #1 `2026-12-09 18:04:18 GMT` (`0x5B3C3AE547894AC259CE8F394C55DBB4`), Addendum #2 `18:19:45 GMT` (`0x89AB082ED4C0043753C0E9E9DFB05065`), Final Manifest `23:38:48 GMT` (`0x928045BAE471BE2D2703B8940C73B11E`).
 - **Released Hugging Face Checkpoints (`Apache-2.0`, all GGUFs `<= Q6_K`, native Vision `mmproj-Q8_0` included):**
+  - Canonical Full `256e` BF16 Parent (for downstream quants & fine-tunes): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed)
+  - Apple Silicon MLX (`oQ4e-mtp`, Vision + MTP + SSD N-gram Offload for `oMLX`): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed-oQ4e-mtp-MLX`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-oQ4e-mtp-MLX)
   - Full `256e` NVFP4 (`SGLang`): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed-NVFP4`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-NVFP4)
-  - Full `256e` GGUF (`APEX-Medium`, `21.27 GiB` VRAM): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF)
+  - Full `256e` GGUF (`APEX-Small`, `APEX-Medium`, `APEX-Good`): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF)
   - `REAP-208` (`29B-A3B`, `16GB-IQ3_S` + `Q4_K_M` + `Q5_K_M`): [`kataguru/Qwen4-29B-A3B-REAP208-No-CJK-Bleed-GGUF`](https://huggingface.co/kataguru/Qwen4-29B-A3B-REAP208-No-CJK-Bleed-GGUF)
   - `REAP-224` (`31B-A3B`, `Q4_K_M` + `Q5_K_M`, 24 GB GPU): [`kataguru/Qwen4-31B-A3B-REAP224-No-CJK-Bleed-GGUF`](https://huggingface.co/kataguru/Qwen4-31B-A3B-REAP224-No-CJK-Bleed-GGUF)
 - **Companion Kataguru Research Series:**

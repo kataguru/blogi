@@ -56,7 +56,7 @@ Ennen julkaisua käsikirjoitus ajettiin läpi 21-kohtaisesta ulkopuolisesta teko
 
 1. **Esirekisteröity `Σ₁₅`-raja jäi `-0,16 pp` vajaaksi:** Täyden `256e NVFP4` -mallin (`v1.2-a050 + lm055`) virallinen tulos oli `GPQA 74,24 % (+2,19 pp)`, `MATH-500 85,30 % (+2,30 pp)`, `BFCL v4 82,25 % (+0,89 pp)`, `OCRBench-1000 88,10 %`, `IFEval 82,81 %` ja `Kotus-Unseen-200 68,5 %`, mutta `Σ₁₅ = 70,79 %` jäi `-0,16 pp` alle vakio-`Base`:n `70,95 %` -kynnyksen (`MMLU-Pro 80,75 %`, `-1,10 pp`).
 2. **`LiveCodeBench v6` jäi tilastollisesti avoimeksi:** Ainoassa pelkän `lm_head`-vaimennuksen eristävässä koodivertailussa (`a050 + lm055` vs. vaimentamaton `a050`) pistemäärä oli numeerisesti alempi (`32k`: `49,71 %` vs. `55,43 %`, parittainen 95 % CI `[−1,3; +12,8]` pp, `p = 0,154`; `low8k`: `46,29 %` vs. `50,29 %`, `p = 0,136`), mikä mahtuu `13,7–22,9 %` Blackwell `sm_120` -ajokohinaan muttei todista ekvivalenssia eikä nollahaittaa koodissa.
-3. **Kielirajaukset:** Japanin *kanji*-merkit jakavat Unicode-koodipisteet `V_Han`:n kanssa ja vaimenevat mukana (japanin laatu testaamatta). Karsituissa `REAP-208/224`-malleissa kiina→suomi-käännös säilyy, mutta eksplisiittinen kiinankielinen kirjoittaminen vaimenee pois (täydessä `256e`-mallissa molemmat säilyvät).
+3. **Kielirajaukset (päivitetty 10.12.2026 riippumattoman [`langleak-bench`](https://doi.org/10.5281/zenodo.25027455) -tarkastuksen jälkeen):** Riippumaton 15 kielen `langleak-bench`-testaus (`@Baguvics`, `llama.cpp`, `enable_thinking=False`) vahvisti **`0/144 (0,00 %)` Han-vuodon kaikilla 12 ei-CJK-kielellä** (`ar/de/el/es/fr/he/hi/hu/ko/ru/th/uk`) ja pudotti vieraskieliset sanavuodot tasolta **`66/144 → 17/144`** (`APEX-Medium`), mutta osoitti samalla tärkeän rajan: `γ = 0,55` rikkoo **avoimen kiinan ja japanin (*kanji*) kirjoittamisen kaikissa julkaisuissa** (myös täysissä `256e`-malleissa; yksittäiset korkean marginaalin sanahaut selviävät, avoin proosa kääntyy englanniksi tai jää silmukkaan). Kiina→eurooppa-lukeminen säilyy koskemattomien `embed_tokens`- ja `PLE`-taulujen ansiosta — malliperhe on suunnattu puhtaasti **ei-CJK-kielille**.
 4. **Laitteistorajaus:** `REAP-208 16GB-IQ3_S`:n `14,21 / 15,19 GiB` VRAM -jalanjälki on mitattu RTX 5090:llä — erillistä 16 Gt kuluttajakorttia (esim. RTX 5080 / 5060 Ti 16 GB) ei vielä testattu suoraan.
 
 ---
@@ -64,10 +64,13 @@ Ennen julkaisua käsikirjoitus ajettiin läpi 21-kohtaisesta ulkopuolisesta teko
 ### Julkaisu, mallit ja kryptografinen todistusketju
 
 - **Zenodo Preprint & täysi toistettavuuspaketti (Concept DOI):** [DOI 10.5281/zenodo.25027679](https://doi.org/10.5281/zenodo.25027679) *(nykyinen `v1.0.0`: [`10.5281/zenodo.25027680`](https://doi.org/10.5281/zenodo.25027680))*
+- **Riippumaton ulkopuolinen varmennus (`@Baguvics`, `langleak-bench`):** [Leaderboard (`Fixes`-välilehti)](https://baguvics.github.io/langleak-bench/) · [DOI 10.5281/zenodo.25027455](https://doi.org/10.5281/zenodo.25027455)
 - **DigiCert RFC 3161 -aikaleimat:** Esirekisteröinti #1 `2026-12-09 18:04:18 GMT` (`0x5B3C3AE547894AC259CE8F394C55DBB4`), Lisäys #2 `18:19:45 GMT` (`0x89AB082ED4C0043753C0E9E9DFB05065`), Lopullinen manifesti `23:38:48 GMT` (`0x928045BAE471BE2D2703B8940C73B11E`).
 - **Julkaistut mallit Hugging Facessa (`Apache-2.0`, kaikki GGUF:t `<= Q6_K`, natiivi Vision `mmproj-Q8_0` mukana):**
+  - Kanoninen täysi `256e` BF16-pohja (jatkokvantisointeihin): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed)
+  - Apple Silicon MLX (`oQ4e-mtp`, Vision + MTP + SSD N-gram Offload `oMLX`:lle): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed-oQ4e-mtp-MLX`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-oQ4e-mtp-MLX)
   - Täysi `256e` NVFP4 (`SGLang`): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed-NVFP4`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-NVFP4)
-  - Täysi `256e` GGUF (`APEX-Medium`, `21,27 GiB` VRAM): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF)
+  - Täysi `256e` GGUF (`APEX-Small`, `APEX-Medium`, `APEX-Good`): [`kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF`](https://huggingface.co/kataguru/Qwen4-35B-A3B-No-CJK-Bleed-GGUF)
   - `REAP-208` (`29B-A3B`, `16GB-IQ3_S` + `Q4_K_M` + `Q5_K_M`): [`kataguru/Qwen4-29B-A3B-REAP208-No-CJK-Bleed-GGUF`](https://huggingface.co/kataguru/Qwen4-29B-A3B-REAP208-No-CJK-Bleed-GGUF)
   - `REAP-224` (`31B-A3B`, `Q4_K_M` + `Q5_K_M`, 24 Gt GPU): [`kataguru/Qwen4-31B-A3B-REAP224-No-CJK-Bleed-GGUF`](https://huggingface.co/kataguru/Qwen4-31B-A3B-REAP224-No-CJK-Bleed-GGUF)
 - **Aiemmat osat samasta tutkimussarjasta:**

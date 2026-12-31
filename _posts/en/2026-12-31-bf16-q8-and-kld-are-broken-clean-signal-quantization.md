@@ -76,23 +76,23 @@ We built a strictly **format-preserving drop-in replacement (`QuantWise Q8_0 v2`
 
 *Measurement settings: AI-CORE NVIDIA Blackwell (`1× RTX 5090` for `Gemma-4-E4B` and `OLMoE-1B-7B`; `3× Blackwell -ts 30,30,14` for `edama-petit-31B`), unmodified `llama-perplexity b13709` (`commit 4d2408eae`, `-ngl 99 -c 2048 -b 2048 -ub 2048 --chunks 64 -fa on -ctk f16 -ctv f16`), unseen `Wikitext-2 test + Code + Kotus-1000` corpus (`23–26` scored second-half windows, `5,000` paired window-bootstrap resamples; executed post hoc after Round 2 review using one frozen recipe).*
 
-| Model (`llama.cpp -ub 2048`) | Arm | Size (`GiB`) ↓ | Mean `PPL` ↓ | Paired `ΔNLL` ↓ | Mean `KLD` ↓ | `ΔKLD` vs. Naive `Q8_0` (`95%` Window CI) ↓ | `Same Top-1` ↑ |
-|---|---|---:|---:|---:|---:|---|---:|
-| **`Gemma-4-E4B`** (`42L` Dense+PLE, `23` win) | `00_BF16_f32_Floor` (`0` quant) | `14.019` | `2.69353` | `+0.00005` | **`0.000072`** (`1.9%`) | null floor | `99.664%` |
-| | `01_Stock_Naive_Q8_0` | `7.454` (`−46.8%`) | `2.70007` | `+0.00248` | `0.003849` | baseline | `97.747%` |
-| | `02_GPTQ_Only_Q8_0` | `7.454` (`−46.8%`) | **`2.69951`** | **`+0.00227`** | `0.002751` | **`−28.5%`** `[−0.00151, −0.00072]`† | `98.062%` |
-| | **`03_Locked_Crest_Q8_0_v2`** | **`7.454` (`−46.8%`)** | `2.69955` | `+0.00229` | **`0.002647`** | **`−31.2%`** `[−0.00166, −0.00076]`† | **`98.117%`** |
-| | `04_Stock_Q6_K` | `5.777` | `2.74383` | `+0.01856` | `0.020969` | `7.9×` worse vs. Crest† | `94.904%` |
-| **`OLMoE-1B-7B`** (`16L` MoE `64E`, `24` win) | `00_BF16_f32_Floor` (`0` quant) | `12.894` | `3.53533` | `+0.00099` | **`0.001354`** (`36.7%`) | `18.8×` Dense floor | `99.088%` |
-| | `01_Stock_Naive_Q8_0` | `6.854` (`−46.8%`) | `3.53325` | `+0.00040` | `0.003692` | baseline | `98.228%` |
-| | `02_GPTQ_Only_Q8_0` | `6.854` (`−46.8%`) | `3.53478` | `+0.00083` | `0.003688` | `−0.1%` `[−0.00023, +0.00026]` | `98.269%` |
-| | **`03_Locked_Crest_Q8_0_v2`** | **`6.854` (`−46.8%`)** | `3.53402` | `+0.00062` | **`0.003541`** | `−4.1%` `[−0.00036, +0.00004]` | **`98.306%`** |
-| | `04_Stock_Q6_K` | `5.294` | `3.53083` | `−0.00028` | `0.008107` | `2.3×` worse vs. Crest† | `97.194%` |
-| **`edama-petit-31B`** (`52L` Mamba+MoE, `26` win) | `00_BF16_f32_Floor` (`0` quant) | `58.179` | `2.79490` | `+0.00157` | **`0.002148`** (`46.0%`) | `29.8×` Dense floor | `99.113%` |
-| | `01_Stock_Naive_Q8_0` | `30.924` (`−46.8%`) | `2.78895` | `−0.00057` | `0.004671` | baseline | **`98.395%`** |
-| | `02_GPTQ_Only_Q8_0` | `30.924` (`−46.8%`) | `2.79368` | `+0.00113` | `0.004765` | `+2.0%` `[−0.00031, +0.00052]` | `98.353%` |
-| | **`03_Locked_Crest_Q8_0_v2`** | **`30.924` (`−46.8%`)** | `2.79011` | `−0.00015` | **`0.004506`** | `−3.5%` `[−0.00043, +0.00008]` | `98.349%` |
-| | `04_Stock_Q6_K` | `30.852` | `2.78781` | `−0.00098` | `0.006415` | `1.4×` worse vs. Crest† | `98.109%` |
+| Model (`-ub 2048`) | Arm | Size (`GiB`) ↓ | `PPL` ↓ | `KLD` ↓ | `ΔKLD` vs. Naive (`95%` CI) ↓ | `Top-1` ↑ |
+|---|---|---:|---:|---:|---|---:|
+| **`Gemma-4-E4B`** (`42L` Dense+PLE, `23` win) | `BF16 f32` floor | `14.02` | `2.6935` | **`0.000072`** (`1.9%`) | null floor | `99.66%` |
+| | Stock `Q8_0` | `7.45` (`−46.8%`) | `2.7001` | `0.003849` | baseline | `97.75%` |
+| | `GPTQ` only | `7.45` | **`2.6995`** | `0.002751` | **`−28.5%`** `[−0.00151, −0.00072]`† | `98.06%` |
+| | **`Locked Crest v2`** | **`7.45`** | `2.6995` | **`0.002647`** | **`−31.2%`** `[−0.00166, −0.00076]`† | **`98.12%`** |
+| | Stock `Q6_K` | `5.78` | `2.7438` | `0.020969` | `7.9×` worse vs. Crest† | `94.90%` |
+| **`OLMoE-1B-7B`** (`16L` MoE `64E`, `24` win) | `BF16 f32` floor | `12.89` | `3.5353` | **`0.001354`** (`36.7%`) | `18.8×` Dense floor | `99.09%` |
+| | Stock `Q8_0` | `6.85` (`−46.8%`) | `3.5333` | `0.003692` | baseline | `98.23%` |
+| | `GPTQ` only | `6.85` | `3.5348` | `0.003688` | `−0.1%` `[−0.00023, +0.00026]` | `98.27%` |
+| | **`Locked Crest v2`** | **`6.85`** | `3.5340` | **`0.003541`** | `−4.1%` `[−0.00036, +0.00004]` | **`98.31%`** |
+| | Stock `Q6_K` | `5.29` | `3.5308` | `0.008107` | `2.3×` worse vs. Crest† | `97.19%` |
+| **`edama-petit-31B`** (`52L` Mamba+MoE, `26` win) | `BF16 f32` floor | `58.18` | `2.7949` | **`0.002148`** (`46.0%`) | `29.8×` Dense floor | `99.11%` |
+| | Stock `Q8_0` | `30.92` (`−46.8%`) | `2.7890` | `0.004671` | baseline | **`98.40%`** |
+| | `GPTQ` only | `30.92` | `2.7937` | `0.004765` | `+2.0%` `[−0.00031, +0.00052]` | `98.35%` |
+| | **`Locked Crest v2`** | **`30.92`** | `2.7901` | **`0.004506`** | `−3.5%` `[−0.00043, +0.00008]` | `98.35%` |
+| | Stock `Q6_K` | `30.85` | `2.7878` | `0.006415` | `1.4×` worse vs. Crest† | `98.11%` |
 
 *† `95%` window-level paired bootstrap CI strictly excludes zero. Abbreviations: `KLD` = Kullback–Leibler divergence (`↓`); `PPL` = perplexity (`↓`); `ΔNLL` = paired negative log-likelihood delta vs. BF16 (`↓`); `Same Top-1` = exact argmax agreement with BF16 (`↑`); `PLE` = Per-Layer Embeddings; `MoE` = Mixture of Experts; `-ub` = `llama.cpp` physical micro-batch size.*
 

@@ -165,20 +165,23 @@ article img {
 }
 
 table {
-  display: table;
-  width: min(1260px, 94vw);
+  display: block;
+  width: max-content;
+  max-width: min(1160px, 94vw);
+  overflow-x: auto;
   margin: 24px 0 28px 50%;
   transform: translateX(-50%);
   border-collapse: collapse;
   background: var(--card);
   border: 1px solid var(--line);
-  font-size: 0.94rem;
-  line-height: 1.45;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  -webkit-overflow-scrolling: touch;
 }
 
 th,
 td {
-  padding: 10px 14px;
+  padding: 8px 11px;
   border-bottom: 1px solid var(--line);
   border-right: 1px solid rgba(199, 195, 187, 0.55);
   text-align: left;
@@ -194,7 +197,13 @@ th {
   background: var(--code-bg);
   color: var(--accent);
   font-weight: 650;
-  white-space: nowrap;
+  white-space: normal;
+}
+
+td code,
+th code {
+  white-space: normal;
+  word-break: break-word;
 }
 
 tbody tr:nth-child(even) {

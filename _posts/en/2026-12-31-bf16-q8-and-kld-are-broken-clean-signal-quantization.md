@@ -1,6 +1,6 @@
 ---
 title: "BF16, Q8_0, and KLD Are Broken — Fixing All Three in Stock llama.cpp"
-description: "We measured zero-edit KLD null floors and drop-in Q8_0 optimization across three architectures in PyTorch and unmodified llama.cpp (Zenodo DOI 10.5281/zenodo.25823124). PyTorch BF16 hides 78–94% of 8-bit error on deep MoE models, MoE switching amplifies even llama.cpp's native f32 floor 19–30×, and stock Q8_0 discards imatrix."
+description: "We measured zero-edit KLD null floors and drop-in Q8_0 optimization across three architectures in PyTorch and unmodified llama.cpp (Zenodo DOI 10.5281/zenodo.25817935). PyTorch BF16 hides 78–94% of 8-bit error on deep MoE models, MoE switching amplifies even llama.cpp's native f32 floor 19–30×, and stock Q8_0 discards imatrix."
 date: 2026-12-31 07:35:00 +0200
 categories: [artificial-intelligence]
 lang: en
@@ -10,7 +10,7 @@ image: /assets/images/quantwise-v5-engine-kld-floors.png
 image_alt: "Figure 1: Engine- and architecture-dependent KLD null floors across PyTorch BF16, FP32 lm_head dissection, and unmodified llama.cpp b13709 (-ub 2048)."
 ---
 
-*By **Jari Katajisto** (Kataguru Research) · Published on Zenodo (`v1.0.1`, 12-page PDF, all 17 scripts, 17 raw JSON logs, both blind audit rounds, and 5× dual RFC 3161 timestamps via DigiCert + FreeTSA): [DOI 10.5281/zenodo.25823124](https://doi.org/10.5281/zenodo.25823124) · [zenodo.org/record/25823124](https://zenodo.org/record/25823124) (concept DOI: [10.5281/zenodo.25817935](https://doi.org/10.5281/zenodo.25817935))*
+*By **Jari Katajisto** (Kataguru Research) · Published on Zenodo (12-page PDF, all 17 scripts, 17 raw JSON logs, both blind audit rounds, and 5× dual RFC 3161 timestamps via DigiCert + FreeTSA): [DOI 10.5281/zenodo.25817935](https://doi.org/10.5281/zenodo.25817935) (always resolves to latest version)*
 
 ---
 
@@ -131,7 +131,7 @@ That was the real payoff of refusing to hide negative controls: **when you dare 
 
 ## 4. Paper, Code, and Cryptographic Proofs
 
-- **Zenodo Preprint (`v1.0.1`, 12-page PDF + all 17 Python scripts + 17 raw JSON logs + verbatim Round 1 & Round 2 reviews + 5× dual RFC 3161 DigiCert & FreeTSA timestamps):** [DOI 10.5281/zenodo.25823124](https://doi.org/10.5281/zenodo.25823124) · [zenodo.org/record/25823124](https://zenodo.org/record/25823124)
+- **Zenodo Preprint (12-page PDF + all 17 Python scripts + 17 raw JSON logs + verbatim Round 1 & Round 2 reviews + 5× dual RFC 3161 DigiCert & FreeTSA timestamps):** [DOI 10.5281/zenodo.25817935](https://doi.org/10.5281/zenodo.25817935) *(concept DOI — always resolves to latest version)*
 - **Previous Kataguru Research Publications:**
   - *QuantWise 4.1 (`Zero-Patch GGUF`)*: [DOI 10.5281/zenodo.25700661](https://doi.org/10.5281/zenodo.25700661)
   - *QuantWise v3 (`ReLU²` Polarity)*: [DOI 10.5281/zenodo.25645040](https://doi.org/10.5281/zenodo.25645040)

@@ -1,6 +1,6 @@
 ---
 title: "BF16, Q8_0 ja KLD ovat rikki — kaikkien kolmen korjaaminen vakio-llama.cpp:ssä"
-description: "Mitasimme nollamuutoksen KLD-lattiat ja Q8_0-kvantisoinnin kolmella arkkitehtuurilla PyTorchissa ja muokkaamattomassa llama.cpp:ssä (Zenodo DOI 10.5281/zenodo.25823124). PyTorch BF16 kätkee jopa 78–94 % 8-bittisen mallin virheestä, MoE-reititys moninkertaistaa llama.cpp:n oman f32-lattian 19–30×, ja vakio-Q8_0 heittää tärkeysmatriisin roskiin."
+description: "Mitasimme nollamuutoksen KLD-lattiat ja Q8_0-kvantisoinnin kolmella arkkitehtuurilla PyTorchissa ja muokkaamattomassa llama.cpp:ssä (Zenodo DOI 10.5281/zenodo.25817935). PyTorch BF16 kätkee jopa 78–94 % 8-bittisen mallin virheestä, MoE-reititys moninkertaistaa llama.cpp:n oman f32-lattian 19–30×, ja vakio-Q8_0 heittää tärkeysmatriisin roskiin."
 date: 2026-12-31 07:35:00 +0200
 categories: [tekoäly]
 lang: fi
@@ -9,7 +9,7 @@ image: /assets/images/quantwise-v5-engine-kld-floors.png
 image_alt: "Kuvio 1: Moottori- ja arkkitehtuuririippuvaiset KLD-nollalattiat PyTorch BF16:ssa, FP32 lm_head -erottelussa ja muokkaamattomassa llama.cpp b13709 (-ub 2048) -moottorissa."
 ---
 
-*Kirjoittanut **Jari Katajisto** (Kataguru Research) · Julkaistu Zenodossa (`v1.0.1`, 12-sivuinen PDF, kaikki 17 skriptiä, 17 raaka-JSONia, molemmat sokkoauditointikierrokset ja 5× kaksois-RFC 3161 -aikaleimat DigiCert + FreeTSA): [DOI 10.5281/zenodo.25823124](https://doi.org/10.5281/zenodo.25823124) · [zenodo.org/record/25823124](https://zenodo.org/record/25823124) (konsepti-DOI: [10.5281/zenodo.25817935](https://doi.org/10.5281/zenodo.25817935))*
+*Kirjoittanut **Jari Katajisto** (Kataguru Research) · Julkaistu Zenodossa (12-sivuinen PDF, kaikki 17 skriptiä, 17 raaka-JSONia, molemmat sokkoauditointikierrokset ja 5× kaksois-RFC 3161 -aikaleimat DigiCert + FreeTSA): [DOI 10.5281/zenodo.25817935](https://doi.org/10.5281/zenodo.25817935) (uusin versio)*
 
 ---
 
@@ -130,7 +130,7 @@ Se oli tämän koko prosessin arvokkain opetus: **kun uskaltaa kysyä ääneen j
 
 ## 4. Julkaisu, koodit ja kryptografiset aikaleimat
 
-- **Zenodo-julkaisu (`v1.0.1`, PDF + kaikki 17 Python-skriptiä + 17 raaka-JSONia + kierrosten 1 ja 2 sokkoarviot + 5× kaksois-RFC 3161 DigiCert & FreeTSA -aikaleimat):** [DOI 10.5281/zenodo.25823124](https://doi.org/10.5281/zenodo.25823124) · [zenodo.org/record/25823124](https://zenodo.org/record/25823124)
+- **Zenodo-julkaisu (PDF + kaikki 17 Python-skriptiä + 17 raaka-JSONia + kierrosten 1 ja 2 sokkoarviot + 5× kaksois-RFC 3161 DigiCert & FreeTSA -aikaleimat):** [DOI 10.5281/zenodo.25817935](https://doi.org/10.5281/zenodo.25817935) *(konsepti-DOI — ohjaa aina uusimpaan versioon)*
 - **Aiemmat Kataguru-julkaisut:**
   - *QuantWise 4.1 (`Zero-Patch GGUF`)*: [DOI 10.5281/zenodo.25700661](https://doi.org/10.5281/zenodo.25700661)
   - *QuantWise v3 (`ReLU²` polariteetti)*: [DOI 10.5281/zenodo.25645040](https://doi.org/10.5281/zenodo.25645040)
